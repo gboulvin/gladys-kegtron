@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#2b1a0e"/>
+  <rect y="400" width="800" height="134" fill="#1d1109"/>
+  <g transform="translate(400 190)">
+    <ellipse cx="0" cy="-95" rx="95" ry="24" fill="#d99a2b"/>
+    <rect x="-95" y="-95" width="190" height="190" fill="#c9821a"/>
+    <ellipse cx="0" cy="95" rx="95" ry="24" fill="#c9821a"/>
+    <ellipse cx="0" cy="-95" rx="95" ry="24" fill="#f2b84b"/>
+    <rect x="-95" y="-45" width="190" height="14" fill="#7a4a0c"/>
+    <rect x="-95" y="31" width="190" height="14" fill="#7a4a0c"/>
+    <rect x="-28" y="-70" width="56" height="130" rx="10" fill="#fff4d6" opacity="0.9"/>
+    <rect x="-18" y="-20" width="36" height="70" rx="6" fill="#f2b84b"/>
+    <circle cx="0" cy="-50" r="8" fill="#fff4d6"/>
+    <rect x="95" y="-10" width="50" height="16" rx="4" fill="#8a8a8a"/>
+    <rect x="135" y="-10" width="12" height="40" rx="3" fill="#8a8a8a"/>
+  </g>
+  <text x="400" y="450" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="84" font-weight="bold" fill="#f2b84b">Kegtron</text>
+  <text x="400" y="495" text-anchor="middle" font-family="DejaVu Sans, Arial, sans-serif" font-size="26" fill="#fff4d6">Beer keg monitor</text>
+</svg>

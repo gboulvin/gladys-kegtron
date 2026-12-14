@@ -13,5 +13,17 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Kegtron integration, created from the Gladys JavaScript template.
+- One device per keg port (remaining volume, served volume, keg size, remaining percentage, keg status), created from the readings a local Bluetooth gateway POSTs to the `readings` webhook (relayed by Gladys Plus).
+- Scene triggers `keg_poured`, `keg_low` and `keg_empty`, the scene action `get_keg_status` and the `kegs` dashboard widget.
+- `low_threshold` setting (percentage under which a keg is low).
+- Documentation and manifest texts in English, French, German and Spanish, and a cover image.
+
+### Changed
+
+- The SDK `@gladysassistant/integration-sdk` is already at its latest version (0.16.1).
+
+### Removed
+
+- The template example code (weather station, plug, light, switch, motion sensor, camera and their tests).
 
 [Unreleased]: https://github.com/gboulvin/gladys-kegtron/commits/main

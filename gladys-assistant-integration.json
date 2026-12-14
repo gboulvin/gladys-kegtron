@@ -3,147 +3,278 @@
   "type": "device",
   "name": "Kegtron",
   "description": {
-    "en": "Kegtron beer keg monitor: remaining volume, served volume, keg status",
-    "fr": "Intégration Kegtron pour Gladys Assistant.",
-    "de": "Kegtron-Integration für Gladys Assistant.",
-    "es": "Integración de Kegtron para Gladys Assistant."
+    "en": "Monitor Kegtron beer kegs: remaining and served volume, keg status",
+    "fr": "Suivez vos fûts Kegtron : volume restant, volume servi et état du fût",
+    "de": "Kegtron-Bierfässer überwachen: Restmenge, ausgeschenkte Menge, Fassstatus",
+    "es": "Controle sus barriles Kegtron: volumen restante, servido y estado del barril"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-kegtron:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-kegtron/main/cover.png",
   "categories": ["appliances"],
-  "transports": ["local", "cloud"],
+  "transports": ["local"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
+      "label": {
+        "en": "Getting started",
+        "fr": "Pour commencer",
+        "de": "Erste Schritte",
+        "es": "Primeros pasos"
+      },
       "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+        "en": "A Kegtron only speaks Bluetooth: a local gateway must POST its readings to the Gladys Plus webhook below. See the documentation for the format.",
+        "fr": "Un Kegtron ne parle que Bluetooth : une passerelle locale doit envoyer ses mesures au webhook Gladys Plus ci-dessous. Voir la documentation pour le format.",
+        "de": "Ein Kegtron spricht nur Bluetooth: Ein lokales Gateway muss seine Messwerte an den Gladys-Plus-Webhook unten senden. Das Format steht in der Dokumentation.",
+        "es": "Un Kegtron solo habla Bluetooth: una pasarela local debe enviar sus lecturas al webhook de Gladys Plus de abajo. El formato está en la documentación."
       },
       "links": [
         {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
+          "url": "https://www.home-assistant.io/integrations/kegtron/",
+          "label": {
+            "en": "Home Assistant Kegtron integration",
+            "fr": "Intégration Kegtron de Home Assistant",
+            "de": "Kegtron-Integration von Home Assistant",
+            "es": "Integración Kegtron de Home Assistant"
+          }
         }
       ]
     },
     {
-      "key": "latitude",
+      "key": "low_threshold",
       "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Low keg threshold (%)",
+        "fr": "Seuil de fût presque vide (%)",
+        "de": "Schwelle für fast leeres Fass (%)",
+        "es": "Umbral de barril casi vacío (%)"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
-      "min": -90,
-      "max": 90
-    },
-    {
-      "key": "longitude",
-      "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
       "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+        "en": "Below this percentage of the keg size, the keg is low and the keg_low trigger fires.",
+        "fr": "Sous ce pourcentage du volume du fût, le fût est presque vide et le déclencheur keg_low part.",
+        "de": "Unterhalb dieses Prozentsatzes der Fassgröße ist das Fass fast leer und der Auslöser keg_low feuert.",
+        "es": "Por debajo de este porcentaje del tamaño del barril, está casi vacío y se dispara keg_low."
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
-      "min": -180,
-      "max": 180
-    },
-    {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
-      "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
-    },
-    {
-      "key": "poll_frequency",
-      "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
-      "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+      "placeholder": {
+        "en": "e.g. 10",
+        "fr": "ex. 10",
+        "de": "z. B. 10",
+        "es": "p. ej. 10"
       },
       "required": false,
-      "default": 300,
-      "min": 60,
-      "max": 3600
-    }
-  ],
-  "actions": [
-    {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
-      "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
+      "default": 10,
+      "min": 0,
+      "max": 100
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "keg_poured",
+      "label": {
+        "en": "Beer poured",
+        "fr": "Bière servie",
+        "de": "Bier gezapft",
+        "es": "Cerveza servida"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "Some beer was served from a keg.",
+        "fr": "De la bière a été servie depuis un fût.",
+        "de": "Aus einem Fass wurde Bier gezapft.",
+        "es": "Se sirvió cerveza de un barril."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Keg",
+            "fr": "Fût",
+            "de": "Fass",
+            "es": "Barril"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "keg",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Keg name",
+            "fr": "Nom du fût",
+            "de": "Fassname",
+            "es": "Nombre del barril"
+          }
+        },
+        {
+          "key": "remaining_ml",
+          "type": "number",
+          "label": {
+            "en": "Remaining (ml)",
+            "fr": "Restant (ml)",
+            "de": "Verbleibend (ml)",
+            "es": "Restante (ml)"
+          }
+        },
+        {
+          "key": "percent",
+          "type": "number",
+          "label": {
+            "en": "Remaining (%)",
+            "fr": "Restant (%)",
+            "de": "Verbleibend (%)",
+            "es": "Restante (%)"
+          }
+        },
+        {
+          "key": "poured_ml",
+          "type": "number",
+          "label": {
+            "en": "Poured (ml)",
+            "fr": "Servi (ml)",
+            "de": "Gezapft (ml)",
+            "es": "Servido (ml)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "keg_low",
+      "label": {
+        "en": "Keg running low",
+        "fr": "Fût bientôt vide",
+        "de": "Fass fast leer",
+        "es": "Barril casi vacío"
+      },
+      "description": {
+        "en": "A keg went under the low threshold.",
+        "fr": "Un fût est passé sous le seuil d'alerte.",
+        "de": "Ein Fass ist unter die Warnschwelle gefallen.",
+        "es": "Un barril bajó del umbral de aviso."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Keg",
+            "fr": "Fût",
+            "de": "Fass",
+            "es": "Barril"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "keg",
+          "type": "string",
+          "label": {
+            "en": "Keg name",
+            "fr": "Nom du fût",
+            "de": "Fassname",
+            "es": "Nombre del barril"
+          }
+        },
+        {
+          "key": "remaining_ml",
+          "type": "number",
+          "label": {
+            "en": "Remaining (ml)",
+            "fr": "Restant (ml)",
+            "de": "Verbleibend (ml)",
+            "es": "Restante (ml)"
+          }
+        },
+        {
+          "key": "percent",
+          "type": "number",
+          "label": {
+            "en": "Remaining (%)",
+            "fr": "Restant (%)",
+            "de": "Verbleibend (%)",
+            "es": "Restante (%)"
+          }
+        }
+      ]
+    },
+    {
+      "key": "keg_empty",
+      "label": {
+        "en": "Keg empty",
+        "fr": "Fût vide",
+        "de": "Fass leer",
+        "es": "Barril vacío"
+      },
+      "description": {
+        "en": "A keg is empty.",
+        "fr": "Un fût est vide.",
+        "de": "Ein Fass ist leer.",
+        "es": "Un barril está vacío."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Keg",
+            "fr": "Fût",
+            "de": "Fass",
+            "es": "Barril"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "keg",
+          "type": "string",
+          "label": {
+            "en": "Keg name",
+            "fr": "Nom du fût",
+            "de": "Fassname",
+            "es": "Nombre del barril"
+          }
+        },
+        {
+          "key": "remaining_ml",
+          "type": "number",
+          "label": {
+            "en": "Remaining (ml)",
+            "fr": "Restant (ml)",
+            "de": "Verbleibend (ml)",
+            "es": "Restante (ml)"
+          }
+        },
+        {
+          "key": "percent",
+          "type": "number",
+          "label": {
+            "en": "Remaining (%)",
+            "fr": "Restant (%)",
+            "de": "Verbleibend (%)",
+            "es": "Restante (%)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
+      "key": "get_keg_status",
+      "label": {
+        "en": "Get keg status",
+        "fr": "Lire l'état d'un fût",
+        "de": "Fassstatus lesen",
+        "es": "Leer el estado de un barril"
+      },
       "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+        "en": "Read the remaining volume, served volume and status of a keg.",
+        "fr": "Lit le volume restant, le volume servi et l'état d'un fût.",
+        "de": "Liest Restmenge, ausgeschenkte Menge und Status eines Fasses.",
+        "es": "Lee el volumen restante, el servido y el estado de un barril."
       },
       "timeout_seconds": 15,
       "fields": [
@@ -151,29 +282,87 @@
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Keg",
+            "fr": "Fût",
+            "de": "Fass",
+            "es": "Barril"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
-          "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "key": "remaining_ml",
+          "type": "number",
+          "label": {
+            "en": "Remaining (ml)",
+            "fr": "Restant (ml)",
+            "de": "Verbleibend (ml)",
+            "es": "Restante (ml)"
+          }
+        },
+        {
+          "key": "served_ml",
+          "type": "number",
+          "label": {
+            "en": "Served (ml)",
+            "fr": "Servi (ml)",
+            "de": "Ausgeschenkt (ml)",
+            "es": "Servido (ml)"
+          }
+        },
+        {
+          "key": "percent",
+          "type": "number",
+          "label": {
+            "en": "Remaining (%)",
+            "fr": "Restant (%)",
+            "de": "Verbleibend (%)",
+            "es": "Restante (%)"
+          }
+        },
+        {
+          "key": "status",
+          "type": "string",
+          "label": {
+            "en": "Status (ok, low, empty)",
+            "fr": "État (ok, low, empty)",
+            "de": "Status (ok, low, empty)",
+            "es": "Estado (ok, low, empty)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "kegs",
+      "label": {
+        "en": "Kegs",
+        "fr": "Fûts",
+        "de": "Fässer",
+        "es": "Barriles"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Live remaining level and status of each keg.",
+        "fr": "Niveau restant en direct et état de chaque fût.",
+        "de": "Aktueller Füllstand und Status jedes Fasses.",
+        "es": "Nivel restante en vivo y estado de cada barril."
+      },
+      "icon": "beer"
+    }
+  ],
+  "webhooks": [
+    {
+      "key": "readings",
+      "label": {
+        "en": "Kegtron readings",
+        "fr": "Mesures Kegtron",
+        "de": "Kegtron-Messwerte",
+        "es": "Lecturas de Kegtron"
+      },
+      "mode": "fire_and_forget"
     }
   ]
 }
